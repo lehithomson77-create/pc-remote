@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="PC Remote">
+<title>PC Remote</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <!-- Login -->
+  <section id="login" class="panel" hidden>
+    <div class="card">
+      <div class="logo">🖥️</div>
+      <h1>PC Remote</h1>
+      <form id="login-form">
+        <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
+        <button type="submit" class="primary">Log in</button>
+      </form>
+      <p id="login-error" class="error"></p>
+    </div>
+  </section>
+
+  <!-- Status: checking / off / waking -->
+  <section id="status" class="panel" hidden>
+    <div class="card">
+      <div id="status-icon" class="logo">⏳</div>
+      <h1 id="status-title">Checking your PC…</h1>
+      <p id="status-text" class="muted"></p>
+      <button id="wake-btn" class="primary" hidden>Turn on PC</button>
+      <button id="retry-btn" class="secondary" hidden>Check again</button>
+      <button id="logout-btn-status" class="link">Log out</button>
+    </div>
+  </section>
+
+  <!-- Remote screen -->
+  <section id="remote" hidden>
+    <div id="screen"></div>
+    <nav id="toolbar">
+      <button data-act="keyboard" title="Keyboard">⌨️</button>
+      <button data-act="esc">Esc</button>
+      <button data-act="tab">Tab</button>
+      <button data-act="win">⊞</button>
+      <button data-act="cad" title="Ctrl+Alt+Del">C‑A‑D</button>
+      <button data-act="zoom" title="Fit / actual size">🔍</button>
+      <button data-act="shortcuts" title="Shortcuts">⚡</button>
+      <button data-act="menu" title="Settings">⚙️</button>
+    </nav>
+    <textarea id="kbd" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
+  </section>
+
+  <!-- Sheets -->
+  <div id="sheet" class="sheet" hidden>
+    <div class="sheet-body">
+      <h2 id="sheet-title"></h2>
+      <div id="sheet-items"></div>
+      <button class="secondary" id="sheet-cancel">Cancel</button>
+    </div>
+  </div>
+
+  <div id="toast" hidden></div>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>
