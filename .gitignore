@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+gateway/static/novnc/
+config.json
+helper_config.json
+ios/*.xcodeproj
+ios/build/
