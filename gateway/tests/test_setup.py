@@ -19,7 +19,7 @@ def test_build_config_round_trip(tmp_path):
 
 
 @pytest.mark.parametrize("field,value,msg", [
-    ("password", "short", "at least 8"),
+    ("password", "12345", "at least 6"),
     ("pc_ip", "999.1.1.1", "IP"),
     ("pc_mac", "nope", "MAC"),
     ("vnc_password", "toolongvnc", "8 characters"),

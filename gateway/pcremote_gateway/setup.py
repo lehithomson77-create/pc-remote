@@ -15,8 +15,8 @@ from .wol import magic_packet
 
 
 def build_config(password, pc_ip, pc_mac, vnc_password, helper_secret, public_host) -> dict:
-    if len(password) < 8:
-        raise ValueError("Password must be at least 8 characters")
+    if len(password) < 6:
+        raise ValueError("Password must be at least 6 characters")
     try:
         ipaddress.IPv4Address(pc_ip)
     except ValueError:
@@ -73,11 +73,11 @@ def main():
     print("PC Remote setup — run setup-pc.ps1 on your PC first; it shows the IP, MAC and secret.\n")
 
     def check_pw(v):
-        if len(v) < 8:
-            raise ValueError("At least 8 characters, please")
+        if len(v) < 6:
+            raise ValueError("At least 6 characters, please")
 
     while True:
-        password = ask("Choose your app password (8+ characters): ", check_pw, secret=True)
+        password = ask("Choose your app password (6+ characters): ", check_pw, secret=True)
         if ask("Type it again: ", secret=True) == password:
             break
         print("  Those didn't match, try again.")

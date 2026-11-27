@@ -38,7 +38,7 @@ sudo bash install.sh
 ```
 The installer:
 1. Installs **Tailscale**. Open the link it shows and log in with a free account. If it shows a second link to enable **Funnel/HTTPS**, open that one and approve it too.
-2. Asks your questions: a **new app password** (8+ characters), then the **PC IP, MAC, VNC password and Helper secret** from Step 1.
+2. Asks your questions: a **new app password** (6+ characters), then the **PC IP, MAC, VNC password and Helper secret** from Step 1.
 3. Finishes with **your app address**, like `https://pcremote.tail1234.ts.net`. It can take up to 10 minutes to start working the first time.
 
 Give the Pi a fixed IP in your router too.
