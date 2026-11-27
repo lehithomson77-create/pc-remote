@@ -6,3 +6,4 @@ config.json
 helper_config.json
 ios/*.xcodeproj
 ios/build/
+ios/PCRemote/Info.plist

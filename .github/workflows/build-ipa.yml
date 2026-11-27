@@ -1,0 +1,53 @@
+name: Build IPA
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ios/**"
+      - ".github/workflows/build-ipa.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Build (unsigned)
+        working-directory: ios
+        run: |
+          xcodebuild -project PCRemote.xcodeproj -target PCRemote -sdk iphoneos -configuration Release \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+
+      - name: Package IPA
+        working-directory: ios
+        run: |
+          rm -rf Payload PCRemote.ipa
+          mkdir Payload
+          cp -R build/Release-iphoneos/PCRemote.app Payload/
+          zip -qry PCRemote.ipa Payload
+          ls -lh PCRemote.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PCRemote-ipa
+          path: ios/PCRemote.ipa
+
+      - name: Publish to the "latest" release (easy download from your phone)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest ios/PCRemote.ipa --title "PC Remote (latest build)" \
+            --notes "Unsigned IPA built from ${GITHUB_SHA::7}. Sign it with your signer, then install."
