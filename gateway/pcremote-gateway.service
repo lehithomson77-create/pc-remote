@@ -1,0 +1,18 @@
+[Unit]
+Description=PC Remote gateway
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+User=pcremote
+WorkingDirectory=/opt/pcremote
+ExecStart=/usr/bin/python3 -m pcremote_gateway --config /opt/pcremote/config.json --static /opt/pcremote/static
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
