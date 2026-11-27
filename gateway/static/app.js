@@ -161,7 +161,9 @@ async function connect() {
   show("remote");
   const url = `${location.protocol === "https:" ? "wss" : "ws"}://${location.host}/websockify`;
   rfb = new RFB($("screen"), url, { credentials: { password: session.vnc_password }, wsProtocols: ["binary"] });
-  rfb.focusOnClick = false;
+  // Phones/tablets: use our on-screen keyboard button. Mouse devices (Chromebook, laptop):
+  // clicking the screen sends the real keyboard straight to the PC, shortcuts like Ctrl+C included.
+  rfb.focusOnClick = !window.matchMedia("(pointer: coarse)").matches;
   applyZoom();
   const mine = rfb;
   rfb.addEventListener("connect", () => toast("Connected"));
