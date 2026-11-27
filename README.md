@@ -8,7 +8,7 @@ iPhone app ──internet──▶ Tailscale Funnel ──▶ Raspberry Pi (alwa
 ```
 
 - **Raspberry Pi**: the free public link, password login, "Turn on PC" (Wake-on-LAN), forwarding the screen.
-- **Windows PC**: TightVNC (screen, mouse and keyboard) and a small helper for the shortcut buttons.
+- **Windows PC**: TightVNC (screen, mouse and keyboard) and a small PowerShell helper for the shortcut buttons (no Python needed).
 - **iPhone app**: opens it all full screen. GitHub builds the unsigned IPA, and you sign it.
 
 Only the Pi can be reached from the internet. Your PC only accepts connections from the Pi.
@@ -19,13 +19,12 @@ Only the Pi can be reached from the internet. Your PC only accepts connections f
 
 1. **Turn on Wake-on-LAN in the BIOS.** Restart, press `Del` or `F2` at the logo, and look for *Wake on LAN*, *Power On By PCI-E*, or *Resume by LAN*, and set it to **Enabled**. If you see *ErP* or *EuP Ready*, set it to **Disabled**. Save and exit.
 2. **Install TightVNC.** Get it from <https://www.tightvnc.com/download.php>. Choose *Custom* and install only **TightVNC Server**. When it asks for passwords, set a **remote access password** (max 8 characters, and remember it) and an administrative password.
-3. **Install Python** from <https://www.python.org/downloads/> **while signed in to the account you use every day**. On the first screen, untick "Use admin privileges when installing py.exe", tick **"Add python.exe to PATH"**, and click **Install Now**. No admin is needed for this.
-4. **Run the setup script.** Download this repo (green **Code** button, then *Download ZIP*) and extract it. Open a **normal PowerShell** (not as administrator), then:
+3. **Run the setup script.** Download this repo (green **Code** button, then *Download ZIP*) and extract it. Open a **normal PowerShell** (not as administrator), then:
    ```powershell
    $s = Get-ChildItem "$env:USERPROFILE\Downloads\pc-remote-main" -Recurse -Filter setup-pc.ps1 | Select-Object -First 1; cd $s.DirectoryName; powershell -ExecutionPolicy Bypass -File .\setup-pc.ps1
    ```
    It asks for the Pi's IP address (on the Pi, run `hostname -I` to see it) and (optionally) your Minecraft server's start file. Near the end, Windows asks for an **admin password** once, for the firewall and Wake-on-LAN settings. If you have a standard account, ask whoever has the admin account to type it. At the end it shows your **PC IP, PC MAC, and Helper secret**. Keep that window open for Step 2.
-5. **Give the PC a fixed IP.** In your router's app or website, find *DHCP reservation* (sometimes called *fixed IP* or *reserved IP*) and reserve the PC's current IP.
+4. **Give the PC a fixed IP.** In your router's app or website, find *DHCP reservation* (sometimes called *fixed IP* or *reserved IP*) and reserve the PC's current IP.
 
 ## Step 2: Raspberry Pi (about 10 min)
 
@@ -74,6 +73,6 @@ Toolbar: ⌨️ keyboard · Esc · Tab · ⊞ Windows key · C‑A‑D (Ctrl+Alt
 
 ## For developers
 
-- Gateway and helper use only the Python standard library. Run tests with `python3 -m pytest`. To check the UI in a browser: `python3 gateway/tests/e2e_ui.py` (needs Playwright).
+- The gateway uses only the Python standard library. The PC helper is `pc/pcremote_helper.ps1` (built-in PowerShell); `pc/pcremote_helper.py` is an equivalent Python version used for protocol tests. Run tests with `python3 -m pytest`. To check the UI in a browser: `python3 gateway/tests/e2e_ui.py` (needs Playwright).
 - iOS: `cd ios && xcodegen generate` and open the project in Xcode, or let GitHub Actions build it.
 - Design and plan: `docs/`.
