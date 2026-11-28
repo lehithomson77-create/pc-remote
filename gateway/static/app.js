@@ -166,21 +166,31 @@ async function connect() {
   rfb.focusOnClick = !window.matchMedia("(pointer: coarse)").matches;
   applyZoom();
   const mine = rfb;
-  rfb.addEventListener("connect", () => toast("Connected"));
+  let everConnected = false;
+  let failReason = "";
+  rfb.addEventListener("connect", () => { everConnected = true; toast("Connected"); });
   rfb.addEventListener("disconnect", (e) => {
     if (rfb !== mine) return; // we disconnected on purpose
     rfb = null;
-    if (!document.hidden) {
-      if (!e.detail.clean) toast("Disconnected", true);
-      refresh();
+    if (document.hidden) return;
+    if (!everConnected) {
+      // Never got the screen: show why instead of retrying in a loop.
+      setStatus("⚠️", "Couldn't show your PC's screen",
+        failReason || "The PC's screen-sharing program refused the login. In TightVNC, make sure the legacy (classic) VNC password is turned on.", { retry: true });
+      return;
     }
+    if (!e.detail.clean) toast("Disconnected", true);
+    refresh();
   });
   rfb.addEventListener("credentialsrequired", () => {
     disconnect();
     setStatus("🔑", "VNC password doesn't match",
       "The VNC password in the Pi settings must match the one in TightVNC on your PC.", { retry: true });
   });
-  rfb.addEventListener("securityfailure", (e) => toast(`Security error: ${e.detail.reason || "unknown"}`, true));
+  rfb.addEventListener("securityfailure", (e) => {
+    failReason = `VNC login failed: ${e.detail.reason || "unknown reason"}. ` +
+      "In TightVNC, turn on the legacy VNC password (or use a VNC server with classic VNC passwords).";
+  });
 }
 
 function disconnect() {
