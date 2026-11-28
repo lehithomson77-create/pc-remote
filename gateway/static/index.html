@@ -25,13 +25,44 @@
 
   <!-- Status: checking / off / waking -->
   <section id="status" class="panel" hidden>
-    <div class="card">
-      <div id="status-icon" class="logo">⏳</div>
-      <h1 id="status-title">Checking your PC…</h1>
-      <p id="status-text" class="muted"></p>
-      <button id="wake-btn" class="primary" hidden>Turn on PC</button>
-      <button id="retry-btn" class="secondary" hidden>Check again</button>
-      <button id="logout-btn-status" class="link">Log out</button>
+    <div class="dashboard">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark"><span class="brand-glyph">⌘</span></div>
+          <div><strong>PC Remote</strong><span class="brand-caption">YOUR PERSONAL DESKTOP</span></div>
+        </div>
+        <button id="logout-btn-status" class="icon-button" aria-label="Log out" title="Log out">↗</button>
+      </header>
+
+      <div class="welcome">
+        <p class="eyebrow">REMOTE DASHBOARD</p>
+        <h1>Your workspace,<br><span>wherever you are.</span></h1>
+        <p class="welcome-copy">A secure connection to your Windows PC.</p>
+      </div>
+
+      <article class="device-card">
+        <div class="device-card-top">
+          <div class="device-icon"><span>▣</span></div>
+          <span class="device-label">YOUR COMPUTER</span>
+          <span class="status-pill"><i></i> <span id="connection-label">Checking</span></span>
+        </div>
+        <div class="device-info">
+          <div id="status-icon" class="device-emoji">⏳</div>
+          <div class="device-copy">
+            <h2 id="status-title">Checking your PC…</h2>
+            <p id="status-text" class="muted"></p>
+          </div>
+        </div>
+        <button id="wake-btn" class="primary" hidden><span>⏻</span> Turn on PC <b>→</b></button>
+        <button id="retry-btn" class="secondary" hidden>Check connection <span>↻</span></button>
+      </article>
+
+      <div class="section-heading"><span>QUICK ACCESS</span><span class="section-line"></span></div>
+      <div class="quick-grid">
+        <div class="quick-card"><span class="quick-icon">⌁</span><strong>Private connection</strong><small>Protected access</small></div>
+        <div class="quick-card"><span class="quick-icon">⌘</span><strong>One-tap control</strong><small>Ready when you are</small></div>
+      </div>
+      <p class="dashboard-footer"><span class="footer-dot"></span> PRIVATE CONNECTION · PC REMOTE</p>
     </div>
   </section>
 

@@ -18,7 +18,7 @@ struct PCRemoteApp: App {
                     }
                 }
             }
-            .preferredColorScheme(.dark)
+            .preferredColorScheme(.light)
             .statusBarHidden(true)
         }
     }

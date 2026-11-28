@@ -91,12 +91,12 @@ struct RemoteWebView: UIViewRepresentable {
                 .replacingOccurrences(of: "<", with: "&lt;")
             let html = """
             <html><head><meta name="viewport" content="width=device-width,initial-scale=1">
-            <style>body{background:#0f1115;color:#f2f3f5;font:16px -apple-system;display:flex;align-items:center;
+            <style>body{background:#f5f5f7;color:#17181b;font:16px -apple-system;display:flex;align-items:center;
             justify-content:center;height:100vh;margin:0;text-align:center;padding:24px;box-sizing:border-box}
             button{width:100%;padding:14px;border:0;border-radius:12px;font:inherit;margin-top:10px}
-            .p{background:#4f8cff;color:#fff;font-weight:600}.s{background:#2a2f3a;color:#f2f3f5}</style></head>
+            .p{background:#17181b;color:#fff;font-weight:600}.s{background:#f0f0f2;color:#292a2e}</style></head>
             <body><div><div style="font-size:56px">📡</div><h2>Can't reach PC Remote</h2>
-            <p style="color:#9aa0ab">\(message)<br><br>Check that your Raspberry Pi is on and connected.</p>
+            <p style="color:#85878d">\(message)<br><br>Check that your Raspberry Pi is on and connected.</p>
             <button class="p" onclick="webkit.messageHandlers.pcremote.postMessage('retry')">Try again</button>
             <button class="s" onclick="webkit.messageHandlers.pcremote.postMessage('changeURL')">Change address</button>
             </div></body></html>

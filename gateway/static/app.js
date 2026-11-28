@@ -98,6 +98,13 @@ function setStatus(icon, title, text, { wake = false, retry = false } = {}) {
   $("status-icon").textContent = icon;
   $("status-title").textContent = title;
   $("status-text").textContent = text || "";
+  const connectionLabel = $("connection-label");
+  if (connectionLabel) {
+    connectionLabel.textContent = wake ? "Offline" : retry ? "Needs attention" :
+      (title.toLowerCase().includes("checking") || title.toLowerCase().includes("connecting") ? "Checking" : "Starting");
+    const pill = connectionLabel.closest(".status-pill");
+    if (pill) pill.classList.toggle("is-offline", wake || retry);
+  }
   $("wake-btn").hidden = !wake;
   $("retry-btn").hidden = !retry;
   show("status");
