@@ -109,9 +109,9 @@ struct SetupView: View {
                 HStack(spacing: 7) {
                     Image(systemName: "lock.fill")
                     Text("PRIVATE · ENCRYPTED CONNECTION")
+                        .tracking(1.1)   // Text-level tracking works on iOS 15
                 }
                 .font(.system(size: 9, weight: .bold))
-                .tracking(1.1)
                 .foregroundStyle(.tertiary)
                 .padding(.bottom, 15)
             }
